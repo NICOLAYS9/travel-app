@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../services/auth_provider.dart';
+import '../../widgets/notification_bell.dart';
 import '../shared/currency_converter_screen.dart';
 import '../shared/flights_tab.dart';
 import 'employee_dashboard_tab.dart';
@@ -28,6 +29,7 @@ class _EmployeeHomeScreenState extends State<EmployeeHomeScreen> {
       appBar: AppBar(
         title: Text('Hi, ${auth.username}'),
         actions: [
+          const NotificationBell(),
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: 'Logout',

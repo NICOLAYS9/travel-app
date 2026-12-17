@@ -235,6 +235,15 @@ class ApiService {
   Future<void> declineReport(String reportId, String comment) =>
       post('/api/reports/$reportId/decline', body: {'comment': comment});
 
+  // ---------------- Notifications ----------------
+
+  Future<Map<String, dynamic>> getNotifications() async {
+    final result = await get('/api/notifications');
+    return Map<String, dynamic>.from(result);
+  }
+
+  Future<void> markNotificationsRead() => post('/api/notifications/read_all');
+
   // ---------------- Currency ----------------
 
   Future<Map<String, dynamic>> exchangeRates() async {
